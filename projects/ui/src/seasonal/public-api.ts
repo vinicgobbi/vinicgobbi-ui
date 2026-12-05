@@ -19,3 +19,4 @@ export {
 export type { SeasonalPlacement } from './placement';
 export { Seasonal } from './seasonal';
 export { SEASONAL_DATE, provideSeasonalDate } from './seasonal-date';
+export { SEASONAL_INIT_SCRIPT, hasSeasonalInitScript } from './seasonal-init';
