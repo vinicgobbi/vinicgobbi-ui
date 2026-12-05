@@ -41,14 +41,18 @@ interface ActiveGreeting {
 
 /**
  * A data comemorativa que está na tela, para o app levar a saudação para outro lugar (com
- * `<vg-seasonal greeting="none">`) e soltar a revoada de lá. Fica null fora das datas, no SSR
- * e enquanto as decorações não carregam (ex.: num `@defer`).
+ * `<vg-seasonal greeting="none">`) e soltar a revoada de lá. Fica null fora das datas e no SSR.
+ * O `<vg-seasonal>` preenche a ocasião logo depois da hidratação, antes de a decoração do dia
+ * carregar; até lá, `release()` não faz nada.
  */
 @Injectable({ providedIn: 'root' })
 export class SeasonalGreeting {
   private readonly current = signal<ActiveGreeting | null>(null);
+  private readonly announced = signal<{ occasion: SeasonalOccasion } | null>(null);
 
-  readonly occasion = computed(() => this.current()?.occasion ?? null);
+  readonly occasion = computed(
+    () => this.current()?.occasion ?? this.announced()?.occasion ?? null,
+  );
   readonly text = computed(() => {
     const occasion = this.occasion();
     return occasion ? SEASONAL_GREETINGS[occasion] : null;
@@ -57,6 +61,21 @@ export class SeasonalGreeting {
   /** Solta a revoada da data atual; com `origin`, ela sai desse ponto (ex.: um botão). */
   release(origin?: BurstOrigin): void {
     this.current()?.release(origin);
+  }
+
+  /**
+   * Usado pelo `<vg-seasonal>` ao decidir a data, antes de a decoração carregar. Devolve a função
+   * que desfaz o anúncio.
+   */
+  announce(occasion: SeasonalOccasion): () => void {
+    const entry = { occasion };
+    this.announced.set(entry);
+
+    return () => {
+      if (this.announced() === entry) {
+        this.announced.set(null);
+      }
+    };
   }
 
   /**

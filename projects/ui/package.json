@@ -46,6 +46,7 @@
     ".": "./src/public-api.ts",
     "./theme": "./src/theme/public-api.ts",
     "./seasonal": "./src/seasonal/public-api.ts",
+    "./seasonal/decorations": "./src/seasonal/decorations/public-api.ts",
     "./consent": "./src/consent/public-api.ts",
     "./a11y": "./src/a11y/public-api.ts",
     "./tooltip": "./src/tooltip/public-api.ts",
