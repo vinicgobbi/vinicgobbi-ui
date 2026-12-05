@@ -62,20 +62,21 @@ O tema vem de `<html data-theme="light|dark">`, e as datas comemorativas, de `da
 
 Cada área é um entry point, importado só por quem usa:
 
-| Entry point               | O que tem                                                                                 |
-| ------------------------- | ----------------------------------------------------------------------------------------- |
-| `@vinicgobbi/ui/theme`    | `ThemeService` (claro/escuro), `THEME_INIT_SCRIPT`                                        |
-| `@vinicgobbi/ui/sidebar`  | `<vg-sidebar>`, `<vg-sidebar-group>`, `provideSidebar(nome)`, `SIDEBAR_INIT_SCRIPT`       |
-| `@vinicgobbi/ui/tooltip`  | diretiva `vgTooltip`                                                                      |
-| `@vinicgobbi/ui/seasonal` | `<vg-seasonal>` (todas as datas comemorativas), `SeasonalGreeting`, `provideSeasonalDate` |
-| `@vinicgobbi/ui/consent`  | `<vg-cookie-banner>`, `AnalyticsService`, `provideAnalytics({ measurementId })`           |
-| `@vinicgobbi/ui/a11y`     | `<vg-vlibras>`, diretiva `vgRevealOnScroll`                                               |
+| Entry point                           | O que tem                                                                                                         |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `@vinicgobbi/ui/theme`                | `ThemeService` (claro/escuro), `THEME_INIT_SCRIPT`                                                                |
+| `@vinicgobbi/ui/sidebar`              | `<vg-sidebar>`, `<vg-sidebar-group>`, `provideSidebar(nome)`, `SIDEBAR_INIT_SCRIPT`                               |
+| `@vinicgobbi/ui/tooltip`              | diretiva `vgTooltip`                                                                                              |
+| `@vinicgobbi/ui/seasonal`             | `<vg-seasonal>` (todas as datas comemorativas), `SeasonalGreeting`, `provideSeasonalDate`, `SEASONAL_INIT_SCRIPT` |
+| `@vinicgobbi/ui/seasonal/decorations` | cada decoração como componente próprio: `<vg-natal>`, `<vg-halloween>`...                                         |
+| `@vinicgobbi/ui/consent`              | `<vg-cookie-banner>`, `AnalyticsService`, `provideAnalytics({ measurementId })`                                   |
+| `@vinicgobbi/ui/a11y`                 | `<vg-vlibras>`, diretiva `vgRevealOnScroll`                                                                       |
 
 Tudo funciona com zone.js ou zoneless, e com SSR ou prerender: o que depende do navegador só roda depois da primeira renderização.
 
 ### Scripts anti-flash
 
-Tema e menu recolhido precisam estar certos antes da primeira pintura, então cada um tem um script que vai **inline no `<head>`**. No `angular.json > scripts` ele entraria no fim do `<body>`, tarde demais. Cole o conteúdo de `THEME_INIT_SCRIPT` num `<script>`. Com SSR ou prerender e `<vg-sidebar>`, cole também o de `SIDEBAR_INIT_SCRIPT`. Um teste no app garante que a cópia acompanha a biblioteca:
+Tema, menu recolhido e acento das datas comemorativas precisam estar certos antes da primeira pintura, então cada um tem um script que vai **inline no `<head>`**. No `angular.json > scripts` ele entraria no fim do `<body>`, tarde demais. Cole o conteúdo de `THEME_INIT_SCRIPT` num `<script>`. Com SSR ou prerender e `<vg-sidebar>`, cole também o de `SIDEBAR_INIT_SCRIPT`. Com `<vg-seasonal>`, cole o de `SEASONAL_INIT_SCRIPT`; rotas sem decoração ficam de fora com prefixos no `data-exclude` da tag (`<script data-exclude="/admin">`). Um teste no app garante que a cópia acompanha a biblioteca:
 
 ```ts
 import { hasThemeInitScript } from '@vinicgobbi/ui/theme';
@@ -99,7 +100,9 @@ it('o index.html traz o script anti-flash do tema', () => {
 | Halloween   | 31/10                        | laranja           | morcegos e aranha      |
 | Natal       | 01/12 a 25/12                | vermelho          | neve, trenó e enfeites |
 
-Carnaval e Páscoa mudam a cada ano e são calculados a partir do domingo de Páscoa (`easterSunday`). Fora das datas nada é renderizado; com movimento reduzido, só o acento e a saudação aparecem. Ao sair da tela, a decoração devolve o acento normal. Cada ocasião também existe como componente próprio (`<vg-natal />`, `<vg-carnaval />`...).
+Carnaval e Páscoa mudam a cada ano e são calculados a partir do domingo de Páscoa (`easterSunday`). Fora das datas nada é renderizado; com movimento reduzido, só o acento e a saudação aparecem. Ao sair da tela, a decoração devolve o acento normal. Cada ocasião também existe como componente próprio (`<vg-natal />`, `<vg-carnaval />`...), em `@vinicgobbi/ui/seasonal/decorations`.
+
+Não ponha `<vg-seasonal>` num `@defer` do app: logo depois da primeira renderização (ou da hidratação) ele decide a data, aplica o acento e anuncia a saudação, e só a decoração do dia é baixada, à parte. Com o `SEASONAL_INIT_SCRIPT`, o acento já vem na primeira pintura.
 
 Para ver uma ocasião fora da data (numa vitrine ou num teste), troque o relógio: `provideSeasonalDate(() => new Date(2026, 11, 31))`.
 
@@ -111,7 +114,7 @@ O input `placement` (de `<vg-seasonal>`, `<vg-natal>` e `<vg-halloween>`) escolh
 | `--seasonal-hanging-display`             | `block`     | `none` esconde enfeites e aranha quando a margem livre do layout for estreita demais                    |
 | `--seasonal-z` / `--seasonal-greeting-z` | `40` / `55` | Camadas da decoração e da saudação (o aviso de cookies fica em 60)                                      |
 
-A saudação aparece num balão no canto inferior esquerdo. Para mostrá-la em outro lugar (ex.: no placeholder de uma busca), use `<vg-seasonal greeting="none" />` e leia o `SeasonalGreeting`: `occasion()` e `text()` (mensagem, emoji e ação do botão) ficam `null` fora das datas, e `release({ x, y })` solta a revoada a partir de um ponto da tela.
+A saudação aparece num balão no canto inferior esquerdo. Para mostrá-la em outro lugar (ex.: no placeholder de uma busca), use `<vg-seasonal greeting="none" />` e leia o `SeasonalGreeting`: `occasion()` e `text()` (mensagem, emoji e ação do botão) ficam `null` fora das datas e são preenchidos antes de a decoração carregar, e `release({ x, y })` solta a revoada a partir de um ponto da tela.
 
 ### Menu lateral
 
