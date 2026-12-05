@@ -1,3 +1,16 @@
+## v0.5.0 (2026-12-05)
+
+### BREAKING CHANGE
+
+- AnoNovo, Carnaval, Pascoa, Aniversario, Halloween e
+Natal saem de @vinicgobbi/ui/seasonal; importe de
+@vinicgobbi/ui/seasonal/decorations.
+
+### Feat
+
+- **seasonal**: adiciona script anti-flash do acento das datas
+- **seasonal**: baixa só a decoração do dia, fora do bundle
+
 ## v0.4.0 (2026-11-27)
 
 ### Feat
