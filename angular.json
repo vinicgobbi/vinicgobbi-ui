@@ -84,8 +84,9 @@
             "inlineStyleLanguage": "scss",
             "assets": [
               {
-                "glob": "**/*",
-                "input": "projects/showcase/public"
+                "glob": "*",
+                "input": "projects/ui/assets/brand",
+                "output": "."
               }
             ],
             "styles": ["projects/showcase/src/styles.scss"]
