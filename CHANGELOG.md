@@ -1,3 +1,10 @@
+## v0.6.0 (2026-12-07)
+
+### Feat
+
+- **showcase**: usa a foto na marca e o favicon da biblioteca
+- **brand**: adiciona foto e favicon da marca
+
 ## v0.5.0 (2026-12-05)
 
 ### BREAKING CHANGE
