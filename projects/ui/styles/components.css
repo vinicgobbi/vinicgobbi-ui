@@ -323,7 +323,7 @@ a.chip:hover {
   }
 }
 
-/* ---------- Marca: quadrado com as iniciais e o nome ---------- */
+/* ---------- Marca: quadrado com a foto (ou as iniciais) e o nome ---------- */
 .brand {
   display: inline-flex;
   align-items: center;
@@ -345,6 +345,14 @@ a.chip:hover {
   color: var(--accent-contrast);
   font-size: 0.85rem;
   font-weight: 800;
+}
+
+/* Com a foto (<img class="brand__mark">): a borda na cor de acento mantém a marca
+   no tom do tema e das datas comemorativas. */
+img.brand__mark {
+  box-sizing: border-box;
+  border: 2px solid var(--accent);
+  object-fit: cover;
 }
 
 .brand__name {

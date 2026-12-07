@@ -28,6 +28,11 @@
                 "glob": "*.css",
                 "input": "projects/ui/styles",
                 "output": "styles"
+              },
+              {
+                "glob": "*",
+                "input": "projects/ui/assets/brand",
+                "output": "assets/brand"
               }
             ],
             "allowedNonPeerDependencies": [
