@@ -58,6 +58,32 @@ O tema vem de `<html data-theme="light|dark">`, e as datas comemorativas, de `da
 }
 ```
 
+### Marca e favicon
+
+O pacote traz a marca em `assets/brand/`: `avatar.webp` (a foto, 96×96, para a `.brand__mark`), `favicon.svg` (as iniciais "VG", com cores para o tema claro e o escuro), `favicon.ico` (16, 32 e 48 px) e `apple-touch-icon.png` (180 px). Para servi-los na raiz do app, no `angular.json`:
+
+```json
+"assets": [
+  { "glob": "**/*", "input": "public" },
+  { "glob": "*", "input": "node_modules/@vinicgobbi/ui/assets/brand", "output": "." }
+]
+```
+
+```html
+<!-- index.html -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" href="favicon.ico" sizes="48x48" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+
+<!-- na marca -->
+<a class="brand" href="/">
+  <img class="brand__mark" src="avatar.webp" alt="" width="34" height="34" />
+  <span class="brand__name">Vinícius Gobbi</span>
+</a>
+```
+
+A `.brand__mark` também aceita as iniciais num `<span>`. Com `<img>`, ganha uma borda na cor de acento, que acompanha o tema e as datas comemorativas.
+
 ## Usando em Angular
 
 Cada área é um entry point, importado só por quem usa:
@@ -126,7 +152,7 @@ A saudação aparece num balão no canto inferior esquerdo. Para mostrá-la em o
   template: `
     <vg-sidebar>
       <a sidebarBrand class="brand" href="/">
-        <span class="brand__mark" aria-hidden="true">VG</span>
+        <img class="brand__mark" src="avatar.webp" alt="" width="34" height="34" />
         <span class="brand__name">Admin</span>
       </a>
       <button
