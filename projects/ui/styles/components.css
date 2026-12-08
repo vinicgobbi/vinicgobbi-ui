@@ -80,7 +80,9 @@
 }
 
 /* ---------- Card ---------- */
+/* Espaço interno padrão; troque por --card-padding (ex.: 0 em cards com lista ou tabela). */
 .card {
+  padding: var(--card-padding, 1.25rem);
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
