@@ -1,3 +1,9 @@
+## v0.6.1 (2026-12-08)
+
+### Fix
+
+- **styles**: adiciona espaço interno padrão ao card
+
 ## v0.6.0 (2026-12-07)
 
 ### Feat
